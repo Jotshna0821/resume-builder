@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Resume Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .form-section, .resume-section {
+      flex: 1;
+      min-width: 300px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+    }
+    .resume-preview {
+      border: 1px solid #ccc;
+      padding: 15px;
+      background: #f9f9f9;
+    }
+    .section-title {
+      font-weight: bold;
+      margin-top: 10px;
+      border-bottom: 1px solid #000;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Digital Resume Builder</h2>
+<div class="container">
+  <!-- Form Input -->
+  <div class="form-section">
+    <label>Full Name:</label>
+    <input type="text" id="name">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Phone:</label>
+    <input type="text" id="phone">
+
+    <label>Summary:</label>
+    <textarea id="summary" rows="3"></textarea>
+
+    <label>Education:</label>
+    <textarea id="education" rows="3"></textarea>
+
+    <label>Skills:</label>
+    <textarea id="skills" rows="3"></textarea>
+
+    <label>Experience:</label>
+    <textarea id="experience" rows="3"></textarea>
+
+    <button onclick="generateResume()">Generate Resume</button>
+    <button onclick="printResume()">Download / Print</button>
+  </div>
+
+  <!-- Resume Output -->
+  <div class="resume-section">
+    <div id="resume" class="resume-preview">
+      <h2 id="r-name">Your Name</h2>
+      <p><strong>Email:</strong> <span id="r-email">example@mail.com</span></p>
+      <p><strong>Phone:</strong> <span id="r-phone">1234567890</span></p>
+
+      <div class="section-title">Summary</div>
+      <p id="r-summary">Summary goes here.</p>
+
+      <div class="section-title">Education</div>
+      <p id="r-education">Education details go here.</p>
+
+      <div class="section-title">Skills</div>
+      <p id="r-skills">Skills listed here.</p>
+
+      <div class="section-title">Experience</div>
+      <p id="r-experience">Experience goes here.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function generateResume() {
+    document.getElementById("r-name").innerText = document.getElementById("name").value;
+    document.getElementById("r-email").innerText = document.getElementById("email").value;
+    document.getElementById("r-phone").innerText = document.getElementById("phone").value;
+    document.getElementById("r-summary").innerText = document.getElementById("summary").value;
+    document.getElementById("r-education").innerText = document.getElementById("education").value;
+    document.getElementById("r-skills").innerText = document.getElementById("skills").value;
+    document.getElementById("r-experience").innerText = document.getElementById("experience").value;
+  }
+
+  function printResume() {
+    const printContent = document.getElementById("resume").innerHTML;
+    const originalContent = document.body.innerHTML;
+    document.body.innerHTML = printContent;
+    window.print();
+    document.body.innerHTML = originalContent;
+    window.location.reload(); // Reload to restore form
+  }
+</script>
+
+</body>
+</html>
